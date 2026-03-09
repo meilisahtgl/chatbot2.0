@@ -9,8 +9,10 @@ import { getPolicyAnswer, isPolicyQuestion, POLICY_TOPICS, generateAssumedAnswer
 
 // ── Brand tokens ──
 const C = {
-  primaryBlue: '#4E4EEB', travelGreen: '#00E08B', dark: '#13131B',
-  darkSub: '#5F5E62', bgLight: '#F9F9F9', white: '#FFFFFF', border: '#E8E8F0',
+  primaryBlue: '#4E4EEB', travelGreen: '#34DAA7', travelBlue: '#29B7F5',
+  dark: '#13131B', darkSub: '#5F5E62', muted: '#929094',
+  bgLight: '#F9F9F9', white: '#FFFFFF', border: '#C8C5CA',
+  aiGradient: 'linear-gradient(89.29deg, #34DAA7 0%, #29B7F5 99.94%)',
 };
 
 const MAIN_MENU = ['Get a quote 💰', 'My policy 📄', 'File a claim 🛡️', 'Ask about coverage 📋', 'Talk to agent 👤'];
@@ -52,29 +54,62 @@ function getStepResumeMessage(s, td) {
 
 const fmtTime = d => d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
 
-// ── AtlasAvatar ──
-function AtlasAvatar({ size = 36 }) {
+// ── IvyAvatar ──
+function IvyAvatar({ size = 36 }) {
   return (
     <img
-      src="/atlas-avatar.png"
-      alt="Atlas"
+      src="/ivy-avatar.svg"
+      alt="Ivy"
       width={size}
       height={size}
-      style={{ objectFit: 'cover', width: size, height: size }}
+      style={{ objectFit: 'cover', width: size, height: size, borderRadius: '50%' }}
     />
   );
 }
 
 // ── Icons ──
-const SendIcon = () => <svg width="18" height="18" viewBox="0 0 24 24" fill={C.white}><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>;
-const CloseIcon = () => <svg width="15" height="15" viewBox="0 0 24 24" fill="rgba(255,255,255,0.9)"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>;
+const SendIcon = () => (
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+    <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z" fill={C.dark}/>
+  </svg>
+);
+const CloseIcon = () => (
+  <svg width="18" height="18" viewBox="0 0 24 24" fill={C.darkSub}>
+    <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
+  </svg>
+);
+const PaperclipIcon = () => (
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke={C.muted} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/>
+  </svg>
+);
+const CheckAllIcon = () => (
+  <svg width="14" height="14" viewBox="0 0 24 24" fill={C.travelGreen}>
+    <path d="M18 7l-1.41-1.41-6.34 6.34 1.41 1.41L18 7zm4.24-1.41L11.66 16.17 7.48 12l-1.41 1.41L11.66 19l12-12-1.42-1.41zM.41 13.41L6 19l1.41-1.41L1.83 12 .41 13.41z"/>
+  </svg>
+);
+const ClockIcon = () => (
+  <svg width="14" height="14" viewBox="0 0 24 24" fill={C.muted}>
+    <path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67V7z"/>
+  </svg>
+);
 
 // ── TypingDots ──
 function TypingDots() {
   return (
-    <div style={{ padding: '4px 16px 8px' }}>
-      <div style={{ background: C.bgLight, borderRadius: '4px 18px 18px 18px', padding: '10px 14px', display: 'inline-flex', gap: 5, alignItems: 'center', border: `1px solid ${C.border}` }}>
-        {[0,1,2].map(i => <span key={i} style={{ width: 6, height: 6, borderRadius: '50%', background: C.primaryBlue, opacity: 0.5, display: 'block', animation: `igBounce 1.1s ease-in-out ${i*0.18}s infinite` }}/>)}
+    <div style={{ display: 'flex', gap: 12, alignItems: 'flex-start', padding: '4px 16px 8px' }}>
+      <div style={{ width: 36, height: 36, borderRadius: '50%', overflow: 'hidden', flexShrink: 0, alignSelf: 'flex-end', marginBottom: 2 }}>
+        <IvyAvatar size={36}/>
+      </div>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
+        <div style={{ background: C.bgLight, borderRadius: 16, padding: '10px 14px', display: 'inline-flex', gap: 8, alignItems: 'center' }}>
+          <span style={{ display: 'inline-block', width: 16, height: 16, border: `2px solid ${C.travelGreen}`, borderTopColor: 'transparent', borderRadius: '50%', animation: 'igSpin 0.8s linear infinite', flexShrink: 0 }}/>
+          <span style={{ fontFamily: 'Montserrat,sans-serif', fontWeight: 400, fontSize: 14, color: C.darkSub, lineHeight: '18px' }}>Finding the best plans for you...</span>
+        </div>
+        <div style={{ display: 'flex', gap: 4, alignItems: 'center' }}>
+          <ClockIcon/>
+          <span style={{ fontFamily: 'Montserrat,sans-serif', fontWeight: 400, fontSize: 12, color: C.muted, lineHeight: '16px' }}>Just a moment — about 10 seconds</span>
+        </div>
       </div>
     </div>
   );
@@ -85,8 +120,23 @@ function Chip({ label, onClick }) {
   const [hov, setHov] = useState(false);
   return (
     <button onClick={onClick} onMouseEnter={() => setHov(true)} onMouseLeave={() => setHov(false)}
-      style={{ padding: '7px 16px', borderRadius: 100, border: `1.5px solid ${C.primaryBlue}`, background: hov ? C.primaryBlue : C.white, color: hov ? C.white : C.primaryBlue, fontFamily: 'Montserrat,sans-serif', fontWeight: 600, fontSize: '12.5px', cursor: 'pointer', transition: 'all 0.16s', whiteSpace: 'nowrap' }}>
-      {label}
+      style={{
+        padding: '8px 14px', borderRadius: 100,
+        border: `1.5px solid ${hov ? C.travelBlue : C.travelGreen}`,
+        background: hov ? 'linear-gradient(89.29deg, rgba(52,218,167,0.06) 0%, rgba(41,183,245,0.06) 100%)' : C.white,
+        fontFamily: 'Montserrat,sans-serif', fontWeight: 500, fontSize: 14,
+        cursor: 'pointer', transition: 'all 0.16s', whiteSpace: 'nowrap',
+        lineHeight: '18px', display: 'flex', alignItems: 'center',
+      }}>
+      <span style={{
+        backgroundImage: C.aiGradient,
+        WebkitBackgroundClip: 'text',
+        backgroundClip: 'text',
+        WebkitTextFillColor: 'transparent',
+        color: 'transparent',
+      }}>
+        {label}
+      </span>
     </button>
   );
 }
@@ -266,26 +316,49 @@ function Bubble({ msg }) {
       default: return <span style={{ whiteSpace: 'pre-wrap', wordBreak: 'break-word' }}>{msg.text}</span>;
     }
   };
+
+  if (isBot) {
+    return (
+      <div style={{ display: 'flex', gap: 12, alignItems: 'flex-end', padding: '3px 16px', animation: 'igFadeUp 0.22s ease' }}>
+        <div style={{ width: 36, height: 36, borderRadius: '50%', overflow: 'hidden', flexShrink: 0 }}>
+          <IvyAvatar size={36}/>
+        </div>
+        <div style={{ maxWidth: isRich ? '84%' : '76%', display: 'flex', flexDirection: 'column', gap: 4, alignItems: 'flex-start' }}>
+          <div style={{ background: C.bgLight, borderRadius: 16, padding: isRich ? '10px 12px 8px' : '12px', fontSize: 14, lineHeight: '18px', fontFamily: 'Montserrat,sans-serif', fontWeight: 400, color: C.dark }}>
+            {renderContent()}
+          </div>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 0 }}>
+            <span style={{ fontFamily: 'Montserrat,sans-serif', fontWeight: 400, fontSize: 12, color: C.darkSub, lineHeight: '16px' }}>
+              Ivy · Travel Assistant · {fmtTime(msg.time)}
+            </span>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   return (
-    <div style={{ display: 'flex', justifyContent: isBot ? 'flex-start' : 'flex-end', padding: '3px 14px', animation: 'igFadeUp 0.22s ease' }}>
-      {isBot && (
-        <div style={{ width: 28, height: 28, borderRadius: '50%', background: 'linear-gradient(145deg,#fff,#e8e8ff)', border: '1.5px solid #dde', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, marginRight: 7, alignSelf: 'flex-end', marginBottom: 2, overflow: 'hidden' }}>
-          <AtlasAvatar size={28}/>
-        </div>
-      )}
-      <div style={{ maxWidth: isRich ? '82%' : '74%', display: 'flex', flexDirection: 'column', alignItems: isBot ? 'flex-start' : 'flex-end', gap: 2 }}>
-        <div style={{ background: isBot ? C.white : C.primaryBlue, color: isBot ? C.dark : C.white, borderRadius: isBot ? '4px 16px 16px 16px' : '16px 4px 16px 16px', padding: isRich ? '10px 12px 8px' : '9px 13px', fontSize: '13.5px', lineHeight: 1.55, fontFamily: 'Montserrat,sans-serif', fontWeight: 500, boxShadow: isBot ? '0 1px 4px rgba(0,0,0,0.08)' : '0 4px 14px rgba(78,78,235,0.3)', border: isBot ? `1px solid ${C.border}` : 'none' }}>
-          {renderContent()}
-        </div>
-        <span style={{ fontSize: 10, color: C.darkSub, paddingInline: 4 }}>{fmtTime(msg.time)}</span>
+    <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: 4, padding: '3px 16px', animation: 'igFadeUp 0.22s ease' }}>
+      <div style={{
+        background: 'linear-gradient(89.29deg, rgba(52,218,167,0.05) 0%, rgba(41,183,245,0.05) 100%)',
+        borderRadius: 16, padding: '10px 14px',
+        fontSize: 14, lineHeight: '18px', fontFamily: 'Montserrat,sans-serif', fontWeight: 400,
+        color: C.dark, maxWidth: '74%',
+      }}>
+        <span style={{ whiteSpace: 'pre-wrap', wordBreak: 'break-word' }}>{msg.text}</span>
+      </div>
+      <div style={{ display: 'flex', gap: 4, alignItems: 'center' }}>
+        <span style={{ fontFamily: 'Montserrat,sans-serif', fontWeight: 400, fontSize: 12, color: C.darkSub, lineHeight: '16px' }}>
+          {fmtTime(msg.time)}
+        </span>
+        <CheckAllIcon/>
       </div>
     </div>
   );
 }
 
 // ── ChatBot widget ──
-function ChatBot() {
-  const [open, setOpen] = useState(false);
+function ChatBot({ open, setOpen, initFlow, onFlowStarted }) {
   const [messages, setMessages] = useState([]);
   const [input, setInput] = useState('');
   const [typing, setTyping] = useState(false);
@@ -305,9 +378,20 @@ function ChatBot() {
   useEffect(() => { if (open) setUnread(0); }, [open]);
 
   useEffect(() => {
-    setMessages([{ id: 1, role: 'bot', type: 'text', text: "Hi there! 👋 I'm Atlas, your AI Assistant from Igloo Insurance.\n\nHow can I help you today?", time: new Date() }]);
+    setMessages([{ id: 1, role: 'bot', type: 'text', text: "Hi there! 👋 I'm Ivy your AI Travel Assistant from Igloo. I'll get you insured in no time.\n\nWhere are you headed? Just type your destination and I'll take it from there ✈️", time: new Date() }]);
     setChips(MAIN_MENU);
   }, []);
+
+  // Trigger quote flow when opened from a CTA button
+  useEffect(() => {
+    if (open && initFlow === 'quote') {
+      setMessages([{ id: 1, role: 'bot', type: 'text', text: "Hi there! 👋 I'm Ivy your AI Travel Assistant from Igloo. I'll get you insured in no time.\n\nWhere are you headed? Just type your destination and I'll take it from there ✈️", time: new Date() }]);
+      setChips([]);
+      setStep('destination');
+      setTrip({});
+      onFlowStarted?.();
+    }
+  }, [open, initFlow]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const respond = useCallback((msgs, replies = [], nextStep = null) => {
     const arr = Array.isArray(msgs) ? msgs : [msgs];
@@ -666,57 +750,97 @@ function ChatBot() {
   return (
     <>
       {!open && (
-        <button onClick={() => setOpen(true)} style={{ position: 'fixed', bottom: 32, right: 32, width: 64, height: 64, borderRadius: '50%', background: 'linear-gradient(145deg,#fff,#eeeeff)', border: `3px solid ${C.primaryBlue}`, cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 8px 28px rgba(78,78,235,0.42)', transition: 'transform 0.2s', overflow: 'hidden', padding: 0, animation: 'igPopIn 0.4s cubic-bezier(0.34,1.56,0.64,1)', zIndex: 1000 }} aria-label="Open chat">
-          <AtlasAvatar size={58}/>
-          {unread > 0 && <div style={{ position: 'absolute', top: -3, right: -3, width: 20, height: 20, borderRadius: '50%', background: C.travelGreen, color: C.dark, fontSize: 11, fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'Montserrat,sans-serif', border: '2px solid #fff', animation: 'igPulse 2s ease infinite' }}>{unread}</div>}
+        <button onClick={() => setOpen(true)} style={{ position: 'fixed', bottom: 24, right: 20, width: 60, height: 60, borderRadius: '50%', background: C.white, border: `2.5px solid ${C.travelGreen}`, cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: `0 6px 20px rgba(52,218,167,0.4)`, overflow: 'hidden', padding: 0, animation: 'igPopIn 0.4s cubic-bezier(0.34,1.56,0.64,1)', zIndex: 1000 }} aria-label="Open chat">
+          <IvyAvatar size={54}/>
+          {unread > 0 && <div style={{ position: 'absolute', top: -2, right: -2, width: 18, height: 18, borderRadius: '50%', background: C.travelGreen, color: C.dark, fontSize: 10, fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'Montserrat,sans-serif', border: '2px solid #fff', animation: 'igPulse 2s ease infinite' }}>{unread}</div>}
         </button>
       )}
       {open && (
-        <div style={{ position: 'fixed', bottom: 32, right: 32, width: 380, height: 600, background: C.white, borderRadius: 20, boxShadow: '0 24px 64px rgba(78,78,235,0.18), 0 4px 20px rgba(0,0,0,0.1)', display: 'flex', flexDirection: 'column', overflow: 'hidden', fontFamily: 'Montserrat,sans-serif', animation: 'igPopIn 0.35s cubic-bezier(0.34,1.56,0.64,1)', border: `1px solid ${C.border}`, zIndex: 1000 }}>
+        <div style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, background: C.white, display: 'flex', flexDirection: 'column', overflow: 'hidden', fontFamily: 'Montserrat,sans-serif', animation: 'igPopIn 0.3s ease', zIndex: 1000 }}>
           {/* Header */}
-          <div style={{ background: `linear-gradient(135deg,${C.primaryBlue} 0%,#6060ef 100%)`, padding: '14px 16px', flexShrink: 0, position: 'relative', overflow: 'hidden' }}>
-            <div style={{ position: 'absolute', top: -28, right: -28, width: 110, height: 110, borderRadius: '50%', background: 'rgba(0,224,139,0.13)', pointerEvents: 'none' }}/>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 11, position: 'relative' }}>
-              <div style={{ width: 48, height: 48, borderRadius: '50%', background: 'linear-gradient(145deg,#fff,#e8e8ff)', display: 'flex', alignItems: 'center', justifyContent: 'center', border: '2.5px solid rgba(255,255,255,0.5)', flexShrink: 0, overflow: 'hidden', boxShadow: '0 4px 14px rgba(0,0,0,0.18)', position: 'relative' }}>
-                <AtlasAvatar size={46}/>
-                <div style={{ position: 'absolute', bottom: 2, right: 2, width: 11, height: 11, borderRadius: '50%', background: C.travelGreen, border: `2px solid ${C.primaryBlue}` }}/>
-              </div>
-              <div style={{ flex: 1 }}>
-                <div style={{ color: C.white, fontWeight: 700, fontSize: 15, letterSpacing: -0.2 }}>Atlas by Igloo AI Assistant</div>
-                <div style={{ color: 'rgba(255,255,255,0.72)', fontSize: 11, marginTop: 2, fontWeight: 500 }}>Igloo Insurance · Online</div>
-              </div>
-              <button onClick={() => setOpen(false)} style={{ background: 'rgba(255,255,255,0.12)', border: 'none', cursor: 'pointer', width: 30, height: 30, borderRadius: 8, display: 'flex', alignItems: 'center', justifyContent: 'center' }}><CloseIcon/></button>
+          <div style={{ background: C.white, borderBottom: '1px solid rgba(0,0,0,0.1)', padding: '16px 20px', flexShrink: 0, display: 'flex', alignItems: 'center', gap: 12 }}>
+            <div style={{ width: 46, height: 46, borderRadius: '50%', overflow: 'hidden', flexShrink: 0 }}>
+              <IvyAvatar size={46}/>
             </div>
-            <div style={{ marginTop: 10, background: 'rgba(0,224,139,0.16)', borderRadius: 8, padding: '6px 12px', display: 'flex', alignItems: 'center', gap: 7 }}>
-              <span style={{ fontSize: 13 }}>✈️</span>
-              <span style={{ color: C.travelGreen, fontSize: '11.5px', fontWeight: 600 }}>Domestic & International Travel Insurance</span>
+            <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 4 }}>
+              <div style={{ fontFamily: 'Montserrat,sans-serif', fontWeight: 700, fontSize: 18, color: C.dark, lineHeight: '24px' }}>Ivy - Travel Assistant</div>
+              <div style={{ fontFamily: 'Montserrat,sans-serif', fontWeight: 400, fontSize: 12, color: C.darkSub, lineHeight: '16px' }}>Domestic &amp; International Travel Insurance</div>
             </div>
+            <button onClick={() => setOpen(false)} style={{ background: 'none', border: 'none', cursor: 'pointer', width: 32, height: 32, display: 'flex', alignItems: 'center', justifyContent: 'center', borderRadius: '50%', flexShrink: 0 }}>
+              <CloseIcon/>
+            </button>
           </div>
+          {/* Context bar — shows trip details once collected */}
+          {(trip.destination || trip.passengers || trip.departureLabel) && (
+            <div style={{ borderBottom: '1px solid rgba(0,0,0,0.1)', padding: '10px 20px', display: 'flex', gap: 16, alignItems: 'center', flexWrap: 'wrap', background: C.white }}>
+              {trip.passengers === 'individual' && (
+                <div style={{ display: 'flex', gap: 4, alignItems: 'center' }}>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill={C.darkSub}><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+                  <span style={{ fontFamily: 'Montserrat,sans-serif', fontWeight: 500, fontSize: 12, color: C.darkSub }}>1 Adult</span>
+                </div>
+              )}
+              {trip.passengers === 'duo' && (
+                <div style={{ display: 'flex', gap: 4, alignItems: 'center' }}>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill={C.darkSub}><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+                  <span style={{ fontFamily: 'Montserrat,sans-serif', fontWeight: 500, fontSize: 12, color: C.darkSub }}>2 Adults</span>
+                </div>
+              )}
+              {trip.passengers === 'family' && (
+                <div style={{ display: 'flex', gap: 4, alignItems: 'center' }}>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill={C.darkSub}><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+                  <span style={{ fontFamily: 'Montserrat,sans-serif', fontWeight: 500, fontSize: 12, color: C.darkSub }}>Family</span>
+                </div>
+              )}
+              {trip.days && (
+                <div style={{ display: 'flex', gap: 4, alignItems: 'center' }}>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill={C.darkSub}><path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11zM7 10h5v5H7z"/></svg>
+                  <span style={{ fontFamily: 'Montserrat,sans-serif', fontWeight: 500, fontSize: 12, color: C.darkSub }}>{trip.days} days</span>
+                </div>
+              )}
+              {trip.destination && (
+                <div style={{ display: 'flex', gap: 4, alignItems: 'center' }}>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill={C.darkSub}><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                  <span style={{ fontFamily: 'Montserrat,sans-serif', fontWeight: 500, fontSize: 12, color: C.darkSub }}>{trip.destination}</span>
+                </div>
+              )}
+            </div>
+          )}
           {/* Messages */}
-          <div style={{ flex: 1, overflowY: 'auto', background: '#FAFAFD', padding: '12px 0 6px', display: 'flex', flexDirection: 'column' }} className="igloo-scroll">
+          <div style={{ flex: 1, overflowY: 'auto', background: C.white, padding: '16px 0 8px', display: 'flex', flexDirection: 'column', minHeight: 0 }} className="igloo-scroll">
             {messages.map(m => <Bubble key={m.id} msg={m}/>)}
             {typing && <TypingDots/>}
             {chips.length > 0 && !typing && (
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, padding: '8px 14px 4px', animation: 'igFadeUp 0.3s ease' }}>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, padding: '8px 16px 4px', animation: 'igFadeUp 0.3s ease' }}>
                 {chips.map(q => <Chip key={q} label={q} onClick={() => send(q)}/>)}
               </div>
             )}
             <div ref={bottomRef}/>
           </div>
-          {/* Input */}
-          <div style={{ borderTop: `1px solid ${C.border}`, background: C.white, padding: '10px 12px', display: 'flex', alignItems: 'flex-end', gap: 9 }}>
-            <div style={{ flex: 1, background: C.bgLight, borderRadius: 14, border: `1.5px solid ${C.border}`, padding: '8px 13px' }}>
-              <textarea ref={inputRef} value={input} onChange={e => setInput(e.target.value)} onKeyDown={e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send(); } }} onInput={e => { e.target.style.height = 'auto'; e.target.style.height = Math.min(e.target.scrollHeight, 96) + 'px'; }} placeholder="Type a message…" rows={1} style={{ width: '100%', border: 'none', background: 'transparent', outline: 'none', resize: 'none', fontSize: '13.5px', lineHeight: 1.5, fontFamily: 'Montserrat,sans-serif', fontWeight: 500, color: C.dark, maxHeight: 96 }}/>
+          {/* Input area */}
+          <div style={{ background: C.white, padding: '12px 16px 16px', display: 'flex', flexDirection: 'column', gap: 10, flexShrink: 0 }}>
+            <div style={{ display: 'flex', alignItems: 'center', border: `1.5px solid ${C.border}`, borderRadius: 100, padding: '8px 12px', gap: 8, background: C.white }}>
+              <div style={{ flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                <PaperclipIcon/>
+              </div>
+              <input
+                ref={inputRef}
+                value={input}
+                onChange={e => setInput(e.target.value)}
+                onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); send(); } }}
+                placeholder="Ask me anything..."
+                style={{ flex: 1, border: 'none', outline: 'none', fontSize: 14, lineHeight: '18px', fontFamily: 'Montserrat,sans-serif', fontWeight: 400, color: C.dark, background: 'transparent', minWidth: 0 }}
+              />
+              <button
+                onClick={() => send()}
+                disabled={!input.trim() || typing}
+                style={{ background: 'none', border: 'none', cursor: input.trim() && !typing ? 'pointer' : 'default', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, padding: 4, opacity: input.trim() && !typing ? 1 : 0.4, transition: 'opacity 0.16s' }}
+              >
+                <SendIcon/>
+              </button>
             </div>
-            <button onClick={() => send()} disabled={!input.trim() || typing} style={{ width: 40, height: 40, borderRadius: 11, background: input.trim() && !typing ? `linear-gradient(135deg,${C.primaryBlue},#6060ef)` : '#E5E5F0', border: 'none', cursor: input.trim() && !typing ? 'pointer' : 'default', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, transition: 'all 0.16s', boxShadow: input.trim() ? '0 4px 12px rgba(78,78,235,0.28)' : 'none' }}>
-              <SendIcon/>
-            </button>
-          </div>
-          {/* Footer */}
-          <div style={{ background: C.white, borderTop: `1px solid ${C.border}`, padding: '6px 14px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 5, flexShrink: 0 }}>
-            <span style={{ fontSize: '10.5px', color: C.darkSub, fontWeight: 500 }}>Powered by</span>
-            <span style={{ fontWeight: 900, fontSize: 12, color: C.primaryBlue, fontFamily: 'Montserrat,sans-serif' }}>igloo</span>
-            <span style={{ fontWeight: 700, fontSize: 9, color: C.travelGreen, fontFamily: 'Montserrat,sans-serif' }}>travel</span>
+            <p style={{ fontFamily: 'Montserrat,sans-serif', fontWeight: 400, fontSize: 12, color: C.muted, lineHeight: '16px', textAlign: 'center', margin: 0 }}>
+              Ivy may make mistakes, always review the response again
+            </p>
           </div>
         </div>
       )}
@@ -727,50 +851,80 @@ function ChatBot() {
 // ── Page sections ──
 function NavBar() {
   return (
-    <nav style={{ position: 'fixed', top: 0, left: 0, right: 0, zIndex: 100, background: 'rgba(255,255,255,0.97)', backdropFilter: 'blur(8px)', borderBottom: '1px solid #f0f0f8', height: 68, display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '0 48px' }}>
-      <div style={{ display: 'flex', alignItems: 'center', gap: 32 }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-          <span style={{ fontWeight: 900, fontSize: 24, color: C.primaryBlue, fontFamily: 'Montserrat,sans-serif' }}>igloo</span>
-          <span style={{ fontWeight: 700, fontSize: 12, color: C.travelGreen, fontFamily: 'Montserrat,sans-serif', marginTop: 4 }}>travel</span>
-        </div>
-        {['Products ▾', 'Partnership', 'About us', 'Blog'].map(item => (
-          <span key={item} style={{ fontFamily: 'Montserrat,sans-serif', fontWeight: 700, fontSize: 15, color: C.dark, cursor: 'pointer' }}>{item}</span>
-        ))}
+    <nav style={{ position: 'fixed', top: 0, left: 0, right: 0, zIndex: 100, background: 'rgba(255,255,255,0.97)', backdropFilter: 'blur(8px)', borderBottom: '1px solid #f0f0f8', height: 56, display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '0 20px' }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
+        <span style={{ fontWeight: 900, fontSize: 22, color: C.primaryBlue, fontFamily: 'Montserrat,sans-serif' }}>igloo</span>
+        <span style={{ fontWeight: 700, fontSize: 10, color: '#00E08B', fontFamily: 'Montserrat,sans-serif', marginTop: 4 }}>travel</span>
       </div>
-      <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
-        <span style={{ fontFamily: 'Montserrat,sans-serif', fontWeight: 700, fontSize: 15, color: C.dark, cursor: 'pointer' }}>EN ▾</span>
-        <button style={{ padding: '9px 22px', borderRadius: 100, border: `1.5px solid ${C.primaryBlue}`, background: 'transparent', color: C.primaryBlue, fontFamily: 'Montserrat,sans-serif', fontWeight: 600, fontSize: 14, cursor: 'pointer' }}>Log in</button>
-        <button style={{ padding: '9px 22px', borderRadius: 100, border: 'none', background: C.primaryBlue, color: C.white, fontFamily: 'Montserrat,sans-serif', fontWeight: 600, fontSize: 14, cursor: 'pointer', boxShadow: '0 4px 12px rgba(78,78,235,0.3)' }}>Sign up</button>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+        <button style={{ padding: '7px 16px', borderRadius: 100, border: `1.5px solid ${C.primaryBlue}`, background: 'transparent', color: C.primaryBlue, fontFamily: 'Montserrat,sans-serif', fontWeight: 600, fontSize: 13, cursor: 'pointer' }}>Log in</button>
+        <button style={{ padding: '7px 16px', borderRadius: 100, border: 'none', background: C.primaryBlue, color: C.white, fontFamily: 'Montserrat,sans-serif', fontWeight: 600, fontSize: 13, cursor: 'pointer' }}>Sign up</button>
       </div>
     </nav>
   );
 }
 
-function HeroSection() {
+function HeroSection({ onGetQuote }) {
   return (
-    <div style={{ position: 'relative', height: 580, marginTop: 68, overflow: 'hidden', background: 'linear-gradient(135deg, #2a2a7c 0%, #4E4EEB 50%, #6a6af0 100%)' }}>
-      <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0 }}>
-        <svg viewBox="0 0 1440 200" fill="none" preserveAspectRatio="none" style={{ width: '100%', height: 200 }}>
-          <path d="M0 100 Q360 0 720 60 Q1080 120 1440 30 L1440 200 L0 200 Z" fill={C.primaryBlue}/>
+    <div style={{ marginTop: 56, fontFamily: 'Montserrat,sans-serif' }}>
+      {/* Hero banner image + title area */}
+      <div style={{ position: 'relative', overflow: 'hidden', height: 260 }}>
+        <img src="/hero-banner.png" alt="Travel" style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center top', display: 'block' }}/>
+        {/* Dark gradient overlay so text is readable */}
+        <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to bottom, rgba(0,0,0,0.10) 0%, rgba(0,0,0,0.45) 100%)' }}/>
+        {/* Wave at bottom */}
+        <svg viewBox="0 0 430 60" fill="none" preserveAspectRatio="none"
+          style={{ position: 'absolute', bottom: 0, left: 0, width: '100%', height: 60 }}>
+          <path d="M0 25 Q107 0 215 18 Q323 36 430 8 L430 60 L0 60 Z" fill={C.primaryBlue}/>
         </svg>
+        {/* Title on wave */}
+        <div style={{ position: 'absolute', bottom: 14, left: 20 }}>
+          <span style={{ fontWeight: 900, fontSize: 30, color: '#00E08B', letterSpacing: -0.5 }}>Travel </span>
+          <span style={{ fontWeight: 900, fontSize: 30, color: C.white, letterSpacing: -0.5 }}>Insurance</span>
+        </div>
       </div>
-      <div style={{ position: 'absolute', top: '50%', left: 80, transform: 'translateY(-60%)' }}>
-        <h1 style={{ fontFamily: 'Montserrat,sans-serif', fontWeight: 900, fontSize: 60, lineHeight: '68px', margin: 0 }}>
-          <span style={{ color: C.travelGreen }}>Travel </span>
-          <span style={{ color: C.white }}>Insurance</span>
-        </h1>
-        <p style={{ color: 'rgba(255,255,255,0.8)', fontFamily: 'Montserrat,sans-serif', fontWeight: 500, fontSize: 18, marginTop: 16, maxWidth: 480, lineHeight: 1.6 }}>
-          Protect your journey with comprehensive coverage from trusted insurers. Get a quote in minutes.
-        </p>
-      </div>
-      <div style={{ position: 'absolute', bottom: -80, left: '50%', transform: 'translateX(-50%)', width: 'calc(100% - 160px)', maxWidth: 1000, display: 'flex', gap: 20 }}>
-        {[{ icon: '🇮🇩', title: 'Domestic Travel Insurance' }, { icon: '🌍', title: 'International Travel Insurance' }].map(card => (
-          <div key={card.title} style={{ flex: 1, background: C.white, borderRadius: 16, padding: '28px 32px 24px', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 14, boxShadow: '0 4px 20px rgba(78,78,235,0.12)' }}>
-            <span style={{ fontSize: 40 }}>{card.icon}</span>
-            <div style={{ fontFamily: 'Montserrat,sans-serif', fontWeight: 700, fontSize: 17, color: C.dark, textAlign: 'center' }}>{card.title}</div>
-            <button style={{ padding: '12px 32px', borderRadius: 100, border: 'none', background: C.primaryBlue, color: C.white, fontFamily: 'Montserrat,sans-serif', fontWeight: 600, fontSize: 15, cursor: 'pointer', width: '100%', boxShadow: '0 4px 14px rgba(78,78,235,0.3)' }}>Get quote</button>
+
+      {/* Product selection cards */}
+      <div style={{ background: C.primaryBlue, padding: '0 16px 20px' }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+
+          {/* Domestic card */}
+          <div style={{ position: 'relative', background: C.white, borderRadius: 16, padding: '20px 24px', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 14 }}>
+            <div style={{ position: 'absolute', top: 0, right: 0, background: '#FF7D7D', borderRadius: '0 12px 0 12px', padding: '3px 10px' }}>
+              <span style={{ fontFamily: 'Montserrat,sans-serif', fontWeight: 700, fontSize: 10, color: C.white }}>20% Off</span>
+            </div>
+            <img src="/icon-domestic.png" alt="Domestic" style={{ width: 52, height: 52, objectFit: 'contain' }}/>
+            <div style={{ fontWeight: 700, fontSize: 16, color: C.dark, textAlign: 'center', lineHeight: '22px' }}>Domestic Travel Insurance</div>
+            <button
+              onClick={() => onGetQuote('quote')}
+              style={{ padding: '12px 0', borderRadius: 100, border: 'none', background: C.primaryBlue, color: C.white, fontFamily: 'Montserrat,sans-serif', fontWeight: 600, fontSize: 15, cursor: 'pointer', width: '100%', boxShadow: '0 4px 14px rgba(78,78,235,0.3)' }}>
+              Get quote
+            </button>
           </div>
-        ))}
+
+          {/* International card */}
+          <div style={{ position: 'relative', background: C.white, borderRadius: 16, padding: '20px 24px', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 14 }}>
+            <div style={{ position: 'absolute', top: 0, right: 0, background: '#FF7D7D', borderRadius: '0 12px 0 12px', padding: '3px 10px' }}>
+              <span style={{ fontFamily: 'Montserrat,sans-serif', fontWeight: 700, fontSize: 10, color: C.white }}>Up to 25% Off</span>
+            </div>
+            <img src="/icon-international.png" alt="International" style={{ width: 52, height: 52, objectFit: 'contain' }}/>
+            <div style={{ fontWeight: 700, fontSize: 16, color: C.dark, textAlign: 'center', lineHeight: '22px' }}>International Travel Insurance</div>
+            <button
+              onClick={() => onGetQuote('quote')}
+              style={{ padding: '12px 0', borderRadius: 100, border: 'none', background: C.primaryBlue, color: C.white, fontFamily: 'Montserrat,sans-serif', fontWeight: 600, fontSize: 15, cursor: 'pointer', width: '100%', boxShadow: '0 4px 14px rgba(78,78,235,0.3)' }}>
+              Get quote
+            </button>
+          </div>
+
+          {/* Annual Travel Pass banner */}
+          <div style={{ background: 'linear-gradient(90deg, #c1c1ff 0%, #e0bad8 66%, #ffb3b1 100%)', borderRadius: 16, padding: '0 16px', display: 'flex', alignItems: 'center', gap: 12, height: 62 }}>
+            <img src="/icon-suitcase.svg" alt="" style={{ width: 36, height: 36, objectFit: 'contain', flexShrink: 0 }}/>
+            <span style={{ flex: 1, fontFamily: 'Montserrat,sans-serif', fontWeight: 500, fontSize: 13, color: C.dark }}>
+              Travel a lot? Save more with <strong>Annual Travel Pass</strong>
+            </span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill={C.dark}><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6z"/></svg>
+          </div>
+        </div>
       </div>
     </div>
   );
@@ -778,31 +932,33 @@ function HeroSection() {
 
 function PartnersBar() {
   return (
-    <div style={{ background: C.primaryBlue, marginTop: 100, padding: '0 80px', height: 80, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 40 }}>
+    <div style={{ background: C.white, padding: '20px 16px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 20, borderBottom: '1px solid #f0f0f8', flexWrap: 'wrap' }}>
       {['Zurich', 'Sompo', 'Tugu'].map(name => (
-        <span key={name} style={{ fontFamily: 'Montserrat,sans-serif', fontWeight: 700, fontSize: 20, color: 'rgba(255,255,255,0.85)', letterSpacing: 1 }}>{name}</span>
+        <span key={name} style={{ fontFamily: 'Montserrat,sans-serif', fontWeight: 700, fontSize: 15, color: C.darkSub, letterSpacing: 0.5 }}>{name}</span>
       ))}
-      <span style={{ color: 'rgba(255,255,255,0.5)', fontSize: 18 }}>×</span>
-      <span style={{ fontFamily: 'Montserrat,sans-serif', fontWeight: 900, fontSize: 20, color: 'rgba(255,255,255,0.9)' }}>igloo</span>
+      <span style={{ color: C.border, fontSize: 15 }}>×</span>
+      <span style={{ fontFamily: 'Montserrat,sans-serif', fontWeight: 900, fontSize: 17, color: C.primaryBlue }}>igloo</span>
     </div>
   );
 }
 
 function WhySection() {
   const items = [
-    { icon: '🧳', title: 'Travel inconvenience cover', desc: 'Lost baggage, delayed or cancelled flights? Get reimbursed for the hassle.' },
-    { icon: '🏥', title: 'Medical expenses cover', desc: 'Unexpected medical bills abroad can be costly. We help cover these expenses.' },
+    { icon: '🧳', title: 'Travel inconvenience cover', desc: 'Lost baggage, delayed or cancelled flights? Get reimbursed.' },
+    { icon: '🏥', title: 'Medical expenses cover', desc: 'Unexpected medical bills abroad? We help cover these costs.' },
     { icon: '🛡️', title: 'Accident protection', desc: 'Get covered for unforeseen mishaps during your travels.' },
   ];
   return (
-    <div style={{ padding: '70px 80px', background: C.white }}>
-      <h2 style={{ fontFamily: 'Montserrat,sans-serif', fontWeight: 700, fontSize: 30, textAlign: 'center', color: C.dark, marginBottom: 40 }}>Why you need travel insurance</h2>
-      <div style={{ display: 'flex', gap: 20 }}>
+    <div style={{ padding: '32px 16px', background: C.white }}>
+      <h2 style={{ fontFamily: 'Montserrat,sans-serif', fontWeight: 700, fontSize: 20, color: C.dark, marginBottom: 24, margin: '0 0 24px', textAlign: 'center' }}>Why you need insurance when you travel</h2>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
         {items.map(item => (
-          <div key={item.title} style={{ flex: 1, background: C.bgLight, borderRadius: 16, padding: 24, display: 'flex', flexDirection: 'column', gap: 14 }}>
-            <div style={{ width: 56, height: 56, borderRadius: 12, background: `linear-gradient(135deg,${C.primaryBlue}22,${C.primaryBlue}11)`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 28 }}>{item.icon}</div>
-            <div style={{ fontFamily: 'Montserrat,sans-serif', fontWeight: 700, fontSize: 18, color: C.dark }}>{item.title}</div>
-            <div style={{ fontFamily: 'Montserrat,sans-serif', fontWeight: 500, fontSize: 14, color: C.darkSub, lineHeight: 1.6 }}>{item.desc}</div>
+          <div key={item.title} style={{ background: C.bgLight, borderRadius: 14, padding: 16, display: 'flex', gap: 14, alignItems: 'flex-start' }}>
+            <div style={{ width: 48, height: 48, borderRadius: 12, background: `linear-gradient(135deg,${C.primaryBlue}22,${C.primaryBlue}11)`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 24, flexShrink: 0 }}>{item.icon}</div>
+            <div>
+              <div style={{ fontFamily: 'Montserrat,sans-serif', fontWeight: 700, fontSize: 15, color: C.dark, marginBottom: 4 }}>{item.title}</div>
+              <div style={{ fontFamily: 'Montserrat,sans-serif', fontWeight: 400, fontSize: 13, color: C.darkSub, lineHeight: 1.55 }}>{item.desc}</div>
+            </div>
           </div>
         ))}
       </div>
@@ -812,21 +968,19 @@ function WhySection() {
 
 function ReviewsSection() {
   const reviews = [
-    { name: 'Aurelius Thaddeus', text: '"I love igloo — their customer service is lightning fast! Definitely my first choice."' },
-    { name: 'Priya Sharma', text: '"Bought my policy in under 5 minutes. Claims were hassle-free!"' },
-    { name: 'Marcus Lim', text: '"Had a medical emergency abroad and their support was incredible."' },
+    { name: 'Aurelius T.', text: '"igloo\'s customer service is lightning fast! Definitely my first choice."' },
+    { name: 'Priya S.', text: '"Bought my policy in under 5 minutes. Claims were hassle-free!"' },
+    { name: 'Marcus L.', text: '"Had a medical emergency abroad and their support was incredible."' },
   ];
   return (
-    <div style={{ padding: '70px 80px', background: C.white }}>
-      <h2 style={{ fontFamily: 'Montserrat,sans-serif', fontWeight: 700, fontSize: 30, textAlign: 'center', color: C.dark, marginBottom: 40 }}>What our customers say</h2>
-      <div style={{ display: 'flex', gap: 24 }}>
+    <div style={{ padding: '32px 16px', background: C.bgLight }}>
+      <h2 style={{ fontFamily: 'Montserrat,sans-serif', fontWeight: 700, fontSize: 20, color: C.dark, marginBottom: 20, margin: '0 0 20px', textAlign: 'center' }}>What our customers say</h2>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
         {reviews.map(r => (
-          <div key={r.name} style={{ flex: 1, background: C.white, borderRadius: 16, padding: 20, boxShadow: '0 2px 10px rgba(0,0,0,0.09)', display: 'flex', flexDirection: 'column', gap: 14 }}>
-            <p style={{ fontFamily: 'Montserrat,sans-serif', fontWeight: 500, fontSize: 14, color: C.dark, lineHeight: 1.6, flex: 1, margin: 0 }}>{r.text}</p>
-            <div>
-              <div style={{ fontFamily: 'Montserrat,sans-serif', fontWeight: 700, fontSize: 14, color: C.dark }}>{r.name}</div>
-              <div style={{ fontFamily: 'Montserrat,sans-serif', fontWeight: 600, fontSize: 12, color: C.travelGreen, marginTop: 2 }}>Travel insurance</div>
-            </div>
+          <div key={r.name} style={{ background: C.white, borderRadius: 14, padding: 16, boxShadow: '0 1px 6px rgba(0,0,0,0.07)' }}>
+            <p style={{ fontFamily: 'Montserrat,sans-serif', fontWeight: 400, fontSize: 13, color: C.dark, lineHeight: 1.6, margin: '0 0 10px' }}>{r.text}</p>
+            <div style={{ fontFamily: 'Montserrat,sans-serif', fontWeight: 700, fontSize: 13, color: C.dark }}>{r.name}</div>
+            <div style={{ fontFamily: 'Montserrat,sans-serif', fontWeight: 600, fontSize: 11, color: C.travelGreen, marginTop: 2 }}>Travel insurance</div>
           </div>
         ))}
       </div>
@@ -840,18 +994,18 @@ function FAQSection() {
     { q: 'What is travel insurance?', a: 'Travel insurance provides financial protection against unexpected events before or during your trip — medical emergencies, trip cancellations, lost baggage, and more.' },
     { q: 'What types of travel insurance do you offer?', a: 'We offer Domestic and International plans from Zurich, Sompo, and Tugu, with tiers from Basic to Premiere.' },
     { q: 'Why do I need travel insurance?', a: 'Travel insurance protects you from financial losses due to medical emergencies, trip disruptions, and baggage issues abroad.' },
-    { q: 'How do I file a claim?', a: 'Contact us at cs.id@iglooinsure.com or call +6221 5088-6381. Have your policy number and supporting documents ready.' },
+    { q: 'How do I file a claim?', a: 'Contact us at cs.id@iglooinsure.com or call +6221 5088-6381. Have your policy number and documents ready.' },
   ];
   return (
-    <div style={{ padding: '70px 80px', background: C.white }}>
-      <h2 style={{ fontFamily: 'Montserrat,sans-serif', fontWeight: 700, fontSize: 30, textAlign: 'center', color: C.dark, marginBottom: 40 }}>Frequently asked questions</h2>
+    <div style={{ padding: '32px 16px', background: C.white }}>
+      <h2 style={{ fontFamily: 'Montserrat,sans-serif', fontWeight: 700, fontSize: 20, color: C.dark, marginBottom: 20, margin: '0 0 20px', textAlign: 'center' }}>Frequently asked questions</h2>
       {faqs.map((f, i) => (
         <div key={f.q}>
-          <div onClick={() => setOpenIdx(openIdx === i ? null : i)} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '16px 0', cursor: 'pointer' }}>
-            <span style={{ fontFamily: 'Montserrat,sans-serif', fontWeight: 700, fontSize: 16, color: C.dark }}>{f.q}</span>
-            <span style={{ fontSize: 20, color: C.primaryBlue, fontWeight: 300, transform: openIdx === i ? 'rotate(180deg)' : 'none', transition: 'transform 0.2s' }}>⌄</span>
+          <div onClick={() => setOpenIdx(openIdx === i ? null : i)} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '14px 0', cursor: 'pointer', gap: 8 }}>
+            <span style={{ fontFamily: 'Montserrat,sans-serif', fontWeight: 600, fontSize: 14, color: C.dark }}>{f.q}</span>
+            <span style={{ fontSize: 18, color: C.primaryBlue, flexShrink: 0, transform: openIdx === i ? 'rotate(180deg)' : 'none', transition: 'transform 0.2s', lineHeight: 1 }}>⌄</span>
           </div>
-          {openIdx === i && <p style={{ fontFamily: 'Montserrat,sans-serif', fontWeight: 500, fontSize: 14, color: C.darkSub, lineHeight: 1.7, paddingBottom: 16, margin: 0 }}>{f.a}</p>}
+          {openIdx === i && <p style={{ fontFamily: 'Montserrat,sans-serif', fontWeight: 400, fontSize: 13, color: C.darkSub, lineHeight: 1.65, paddingBottom: 14, margin: 0 }}>{f.a}</p>}
           {i < faqs.length - 1 && <div style={{ height: 1, background: 'rgba(0,0,0,0.08)' }}/>}
         </div>
       ))}
@@ -861,18 +1015,18 @@ function FAQSection() {
 
 function ContactSection() {
   return (
-    <div style={{ padding: '70px 80px', background: C.white }}>
-      <div style={{ textAlign: 'center', marginBottom: 40 }}>
-        <h2 style={{ fontFamily: 'Montserrat,sans-serif', fontWeight: 700, fontSize: 30, color: C.dark, marginBottom: 8 }}>We're here for you</h2>
-        <p style={{ fontFamily: 'Montserrat,sans-serif', fontWeight: 400, fontSize: 15, color: C.darkSub, margin: 0 }}>Monday to Friday, 10:00am to 5:00pm.</p>
+    <div style={{ padding: '32px 16px', background: C.bgLight }}>
+      <div style={{ textAlign: 'center', marginBottom: 20 }}>
+        <h2 style={{ fontFamily: 'Montserrat,sans-serif', fontWeight: 700, fontSize: 20, color: C.dark, marginBottom: 6, margin: '0 0 6px' }}>We're here for you</h2>
+        <p style={{ fontFamily: 'Montserrat,sans-serif', fontWeight: 400, fontSize: 13, color: C.darkSub, margin: 0 }}>Monday to Friday, 10:00am to 5:00pm.</p>
       </div>
-      <div style={{ display: 'flex', gap: 20 }}>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
         {[{ icon: '📧', label: 'Email', value: 'cs.id@iglooinsure.com' }, { icon: '📞', label: 'Phone', value: '+6221 5088-6381' }, { icon: '💬', label: 'WhatsApp', value: '+62 877-6686-0381' }].map(c => (
-          <div key={c.label} style={{ flex: 1, background: C.white, borderRadius: 16, padding: '28px 24px', display: 'flex', gap: 16, alignItems: 'center', boxShadow: '0 2px 8px rgba(0,0,0,0.06)' }}>
-            <span style={{ fontSize: 36 }}>{c.icon}</span>
+          <div key={c.label} style={{ background: C.white, borderRadius: 14, padding: '14px 16px', display: 'flex', gap: 14, alignItems: 'center', boxShadow: '0 1px 6px rgba(0,0,0,0.06)' }}>
+            <span style={{ fontSize: 28 }}>{c.icon}</span>
             <div>
-              <div style={{ fontFamily: 'Montserrat,sans-serif', fontWeight: 700, fontSize: 17, color: C.dark }}>{c.label}</div>
-              <div style={{ fontFamily: 'Montserrat,sans-serif', fontWeight: 500, fontSize: 14, color: C.darkSub, marginTop: 4 }}>{c.value}</div>
+              <div style={{ fontFamily: 'Montserrat,sans-serif', fontWeight: 700, fontSize: 14, color: C.dark }}>{c.label}</div>
+              <div style={{ fontFamily: 'Montserrat,sans-serif', fontWeight: 400, fontSize: 12, color: C.darkSub, marginTop: 2 }}>{c.value}</div>
             </div>
           </div>
         ))}
@@ -883,22 +1037,18 @@ function ContactSection() {
 
 function Footer() {
   return (
-    <footer style={{ background: '#424242', padding: '60px 80px' }}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', gap: 40 }}>
-        <div style={{ maxWidth: 300 }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 5, marginBottom: 16 }}>
-            <span style={{ fontWeight: 900, fontSize: 22, color: '#fff', fontFamily: 'Montserrat,sans-serif' }}>igloo</span>
-            <span style={{ fontWeight: 700, fontSize: 10, color: C.travelGreen, fontFamily: 'Montserrat,sans-serif', marginTop: 3 }}>travel</span>
-          </div>
-          <p style={{ fontFamily: 'Montserrat,sans-serif', fontWeight: 400, fontSize: 12, color: 'rgba(255,255,255,0.7)', lineHeight: 1.7, margin: 0 }}>PT Solusiutama Tekno Broker Asuransi, licensed and supervised by OJK.</p>
-        </div>
-        {[['Homepage', 'Pet insurance', 'Travel insurance'], ['About us', 'Blog', 'Contact us', 'Privacy policy']].map((col, i) => (
-          <div key={i} style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
-            {col.map(item => <span key={item} style={{ fontFamily: 'Montserrat,sans-serif', fontWeight: 500, fontSize: 14, color: 'rgba(255,255,255,0.85)', cursor: 'pointer' }}>{item}</span>)}
-          </div>
+    <footer style={{ background: '#424242', padding: '32px 16px 24px' }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 4, marginBottom: 12 }}>
+        <span style={{ fontWeight: 900, fontSize: 20, color: '#fff', fontFamily: 'Montserrat,sans-serif' }}>igloo</span>
+        <span style={{ fontWeight: 700, fontSize: 9, color: C.travelGreen, fontFamily: 'Montserrat,sans-serif', marginTop: 3 }}>travel</span>
+      </div>
+      <p style={{ fontFamily: 'Montserrat,sans-serif', fontWeight: 400, fontSize: 11, color: 'rgba(255,255,255,0.6)', lineHeight: 1.7, margin: '0 0 20px' }}>PT Solusiutama Tekno Broker Asuransi, licensed and supervised by OJK.</p>
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px 24px', marginBottom: 20 }}>
+        {['Homepage', 'Travel insurance', 'About us', 'Blog', 'Contact us', 'Privacy policy'].map(item => (
+          <span key={item} style={{ fontFamily: 'Montserrat,sans-serif', fontWeight: 500, fontSize: 13, color: 'rgba(255,255,255,0.8)', cursor: 'pointer' }}>{item}</span>
         ))}
       </div>
-      <div style={{ marginTop: 40, borderTop: '1px solid rgba(255,255,255,0.1)', paddingTop: 24, fontFamily: 'Montserrat,sans-serif', fontWeight: 400, fontSize: 12, color: 'rgba(255,255,255,0.45)', textAlign: 'center' }}>
+      <div style={{ borderTop: '1px solid rgba(255,255,255,0.1)', paddingTop: 16, fontFamily: 'Montserrat,sans-serif', fontWeight: 400, fontSize: 11, color: 'rgba(255,255,255,0.4)', textAlign: 'center' }}>
         © 2026 Igloo Insurance. All rights reserved.
       </div>
     </footer>
@@ -907,23 +1057,33 @@ function Footer() {
 
 // ── Main App ──
 export default function App() {
+  const [chatOpen, setChatOpen] = useState(false);
+  const [chatInitFlow, setChatInitFlow] = useState(null);
+
+  const openChat = (flow = null) => {
+    setChatInitFlow(flow);
+    setChatOpen(true);
+  };
+
   return (
     <>
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;900&display=swap');
         * { box-sizing: border-box; margin: 0; padding: 0; }
-        body { background: #fff; }
+        body { background: #f5f5f5; }
+        #root { max-width: 430px; margin: 0 auto; background: #fff; min-height: 100vh; position: relative; box-shadow: 0 0 40px rgba(0,0,0,0.08); }
         @keyframes igBounce { 0%,80%,100%{transform:translateY(0);opacity:0.4} 40%{transform:translateY(-5px);opacity:1} }
         @keyframes igFadeUp { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:translateY(0)} }
-        @keyframes igPopIn { from{opacity:0;transform:scale(0.88) translateY(16px)} to{opacity:1;transform:scale(1) translateY(0)} }
-        @keyframes igPulse { 0%,100%{box-shadow:0 0 0 0 rgba(0,224,139,0.5)} 50%{box-shadow:0 0 0 9px rgba(0,224,139,0)} }
-        .igloo-scroll::-webkit-scrollbar { width: 4px; }
-        .igloo-scroll::-webkit-scrollbar-thumb { background: #e0e0f0; border-radius: 4px; }
+        @keyframes igPopIn { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+        @keyframes igPulse { 0%,100%{box-shadow:0 0 0 0 rgba(52,218,167,0.5)} 50%{box-shadow:0 0 0 9px rgba(52,218,167,0)} }
+        @keyframes igSpin { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }
+        .igloo-scroll::-webkit-scrollbar { width: 3px; }
+        .igloo-scroll::-webkit-scrollbar-thumb { background: #e0e0f0; border-radius: 3px; }
         .igloo-scroll::-webkit-scrollbar-track { background: transparent; }
       `}</style>
       <div style={{ minHeight: '100vh', background: C.white }}>
         <NavBar/>
-        <HeroSection/>
+        <HeroSection onGetQuote={openChat}/>
         <PartnersBar/>
         <WhySection/>
         <ReviewsSection/>
@@ -931,7 +1091,12 @@ export default function App() {
         <ContactSection/>
         <Footer/>
       </div>
-      <ChatBot/>
+      <ChatBot
+        open={chatOpen}
+        setOpen={setChatOpen}
+        initFlow={chatInitFlow}
+        onFlowStarted={() => setChatInitFlow(null)}
+      />
     </>
   );
 }
